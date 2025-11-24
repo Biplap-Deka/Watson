@@ -1,0 +1,60 @@
+{
+    "expo": {
+        "name": "G1GPT",
+        "slug": "g1gpt",
+        "version": "1.0.0",
+        "orientation": "portrait",
+        "icon": "./assets/icon.png",
+        "userInterfaceStyle": "light",
+        "splash": {
+            "image": "./assets/splash.png",
+            "resizeMode": "contain",
+            "backgroundColor": "#ffffff"
+        },
+        "assetBundlePatterns": [
+            "**/*"
+        ],
+        "ios": {
+            "supportsTablet": true,
+            "bundleIdentifier": "com.yourname.g1gpt",
+            "infoPlist": {
+                "NSBluetoothAlwaysUsageDescription": "This app uses Bluetooth to connect to Even Realities G1 glasses.",
+                "NSBluetoothPeripheralUsageDescription": "This app uses Bluetooth to connect to Even Realities G1 glasses.",
+                "UIBackgroundModes": [
+                    "bluetooth-central",
+                    "audio"
+                ]
+            }
+        },
+        "android": {
+            "adaptiveIcon": {
+                "foregroundImage": "./assets/adaptive-icon.png",
+                "backgroundColor": "#ffffff"
+            },
+            "permissions": [
+                "android.permission.BLUETOOTH",
+                "android.permission.BLUETOOTH_ADMIN",
+                "android.permission.BLUETOOTH_CONNECT",
+                "android.permission.BLUETOOTH_SCAN",
+                "android.permission.ACCESS_FINE_LOCATION"
+            ]
+        },
+        "web": {
+            "favicon": "./assets/favicon.png"
+        },
+        "plugins": [
+            [
+                "react-native-ble-plx",
+                {
+                    "isBackgroundEnabled": true,
+                    "modes": [
+                        "central",
+                        "peripheral"
+                    ],
+                    "bluetoothAlwaysPermission": "Allow $(PRODUCT_NAME) to connect to bluetooth devices",
+                    "bluetoothPeripheralPermission": "Allow $(PRODUCT_NAME) to connect to bluetooth devices"
+                }
+            ]
+        ]
+    }
+}
